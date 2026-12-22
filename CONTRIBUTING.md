@@ -17,7 +17,7 @@ Problems with the game itself go to [OpenSCCT](https://github.com/OpenSCCT/OpenS
 
 ## Make a change
 
-1. Build from source as the [README](README.md#build-from-source) describes.
+1. Build from source as the [development guide](docs/DEVELOPMENT.md#build-from-source) describes.
 2. Create a focused branch, such as `fix/snap-release` or `feature/prefab-search`.
 3. Read the [architecture](docs/ARCHITECTURE.md), and the [project format](docs/FORMAT.md) when you touch the files
    the editor writes.

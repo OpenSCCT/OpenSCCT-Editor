@@ -251,7 +251,7 @@ stock, saved and pack effects, with particle editing and loop waits. Placed effe
 Also done: the export for the original editor (a folder with the T3D, the map's own classes, its textures, meshes
 and sounds for RE+ to import, its `.int` texts, a README with the steps, and a handoff file the T3D import reads back).
 It has not been tried in RE+ by hand yet. **Decision:** textures go as DDS (DXT1, DXT5 with alpha,
-our own mips); a map with outfits or player counts but no RE+ actor for them
+the Editor's own mips); a map with outfits or player counts but no RE+ actor for them
 gets new `SCharacterOutfits0` / `SMatchSizeRules0` actors in the classes file; the README answers No to "Import into
 existing map?" (the T3D brings its LevelInfo and builder brush), with Yes as the fallback if the MyLevel assets do not
 survive it.

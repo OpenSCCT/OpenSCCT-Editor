@@ -43,7 +43,7 @@ from scripts. So "undoable" and "scriptable" are not repeated in each row.
 |---|---|---|---|---|
 | New map | stock | `Core/Project`, `ose new`, App: File menu | built | Starts with a carved room, a spy start, a merc start and a light, so it plays at once. |
 | Open / Save / Save As | stock | `Core/Project`, App: File menu | built | A map is an `.osmap` folder of sorted JSON. Small diffs, safe to keep in git. A save is journalled (`Core/Project/SaveJournal`): a crash at any moment leaves the whole old map or the whole new one, never a mix of files. Saves and reads hold a lock file, so an `ose` command run while the editor saves waits for it. |
-| Open Recent (MRU) | stock, RE+ | App: File menu | built | Correct unsaved-changes flag (RE+ fixed this; we keep it). |
+| Open Recent (MRU) | stock, RE+ | App: File menu | built | Correct unsaved-changes flag (RE+ fixed this; the Editor keeps it). |
 | Unsaved-changes prompts | stock | `Core/Session` dirty flag, App | built | One prompt per map, not per package. |
 | Autosave (Auto0-9) | stock | `Core/Session` (rotating slots), App: File > Autosave Now, Edit > Preferences | built | Works (stock autosave was broken by the 4.0 bit layout). Interval and copies per map are set in Preferences. Each copy names the project it was taken of, so it saves back there. |
 | Crash recovery offer | RE+ | `Core/Session` SessionMarkers, App: startup | built | Offers the autosave holding the crashed editor's unsaved work, and only when its project has not been saved since (saving or opening another map clears the marker's autosave). Several editors can run at once; a running one is never taken for a crashed one, and every other crashed editor's autosave is named in the log. |
@@ -116,8 +116,8 @@ from scripts. So "undoable" and "scriptable" are not repeated in each row.
 | Render mode: wireframe | stock | App: View > Render Mode (Alt+1) | built | Same. |
 | Render mode: textured, top textured | stock | App: View > Render Mode, Unlit (Alt+3) | built | Textured from the materials a build uses; an imported map's baked world is textured too. |
 | Render mode: lighting only, dynamic light | stock | App: Viewports | partial: Lit Preview (Alt+4) shows the build's own lightmap bake (`Lightmaps/LightPreview`), built from the same world, zones and lights as a build, refined in the background (coarse texels without shadows, then shadows, then full density, then full sampling) and baked again when brushes, lights, meshes, zone light or lighting settings change; a change to lights only starts at the shadow passes and retraces only what moved; the run-time world lights a bake leaves out (bDynamicLight lights, switchable trigger lights among them) are drawn over it as the game adds them (texture x min(2 x lightmap + dynamic, 2), falloff 1 - x^2), at their start state or as the event preview switches them (View > Show > Trigger Lights That Start Off draws the ones that start the round off as switched on, in the lit view too), the first 256 in map order as in the game, with a log warning when a map has more; static meshes that a build vertex-lights show the light the build gives them (on an imported map, the source map's stored vertex light while the actor shows the same mesh; baked for meshes added or swapped) plus AmbientGlow and their zone's ambient, as the game's vertex-lit shader adds them, with the run-time world lights over them as the game's D3D vertex lights give them (falloff 1 - 3x^2 + 2x^3), on both faces of two-sided surfaces (the normal turned round on the back, as the game's shader does) and by the texture's alpha on blended ones; the BSP bakes with the leaf light lists a build uses; and the game's renderer is not used yet | Uses the game's own renderer, so what you see is what plays. |
-| Render mode: BSP cuts | stock | App: Viewports | planned (M6) | From our own BSP. |
-| Render mode: zone/portal | stock | App: View > Overlays | partial: a Zones and Portals overlay (zone names, portal brushes); zones are not coloured | Zones coloured from our compile. |
+| Render mode: BSP cuts | stock | App: Viewports | planned (M6) | From the Editor's own BSP. |
+| Render mode: zone/portal | stock | App: View > Overlays | partial: a Zones and Portals overlay (zone names, portal brushes); zones are not coloured | Zones coloured from the Editor's compile. |
 | Render modes: unlit, brush wireframe | new | App: View > Render Mode (Unlit, Brush Colours) | built | Unlit shows materials at full brightness. |
 | Render mode: collision | new | App: Viewports | planned (M7) | Shows what players really collide with, from the compiled collision. |
 | Render mode: texture usage, depth complexity | stock | App: Viewports | planned (M6) | Same idea. |
@@ -146,7 +146,7 @@ from scripts. So "undoable" and "scriptable" are not repeated in each row.
 | Select None / All Actors / All Surfaces | stock | App: Edit menu, Surface > Select | partial: Select All (Ctrl+A), None (Escape) and Surface > Select > All Surfaces (every face of the visible, unlocked brushes) | Same. |
 | Invert selection | stock | App: Edit menu (Ctrl+Shift+I) | built | Same. |
 | Select all of class, with Tag, same static mesh | stock, RE+ | `Core/Scripting` find, App: Edit and Placement menus | partial: same class (Ctrl+Shift+A), same kind, same Tag, same material; no same static mesh | Same filters as the `find` query. |
-| Select all in matching zone | stock | `Core` zone lookup | planned (M7) | Uses our compiled zones. |
+| Select all in matching zone | stock | `Core` zone lookup | planned (M7) | Uses the Editor's compiled zones. |
 | Select adds / subtracts / semi-solids / non-solids, first / last brush | stock | App: Edit > Select Brushes | planned (M3) | Same. |
 | Select Static Meshes dialog | stock | App: Outliner filter | partial: Outliner search by class | A filter, not a dialog. |
 | Select Lights with flags dialog | stock | App: Outliner filter, Lighting panel | planned (M6) | A filter, not a dialog. |
@@ -283,7 +283,7 @@ from scripts. So "undoable" and "scriptable" are not repeated in each row.
 | Undoable property edits | RE+ | `Core/Commands` | built | Built in. |
 | Copy / Paste Properties (tick list, Paste Again, across maps) | RE+ | `Core/Classes` PropertyCopy, App: Edit > Copy/Paste Properties (Ctrl+Alt+C/V), Properties panel, `props.paste` op, `ose props` | built | The copy is `osmap.props/1` text on the system clipboard, so it pastes into another map open in another editor (or the same one after opening the other map); `ose props copy --out` and `props paste --from-file` (op field `props`) do the same from the command line. Identity, placement and actor links start unticked; values a class lacks are reported, not forced. Paste repeats with the same ticks. |
 | Use Properties Set (`PropertiesSets.ini` presets per class) | stock | `Core/Classes` PropertySets, App: Properties panel, Gameplay > Property Sets, `propset` op, `ose propset` | built | Stock sets imported from an install's `PropertiesSets.ini` (never shipped); your own sets saved as `osmap.propsets/1` JSON in your library or in the map. The map's sets travel with Save As; saving a set into a map is not an undo step, and a map never saved has nowhere to hold them (use the library). |
-| Map Settings (`SMapSettings`, per mode: time, score, lives, respawn, handicap, disks) | stock | `Core/Model` MapProject.MapSettings, App: Map panel, `settings` op | built | Saved in `map.json`. RE+ made it reachable outside the stock dialog; we keep that. |
+| Map Settings (`SMapSettings`, per mode: time, score, lives, respawn, handicap, disks) | stock | `Core/Model` MapProject.MapSettings, App: Map panel, `settings` op | built | Saved in `map.json`. RE+ made it reachable outside the stock dialog; the Editor keeps that. |
 | Level / Environment settings sheets | RE+ | App: Map panel | built | Same panel. |
 | Materials submenu (static mesh, sprite, skins, skeletal) | stock | App: Inspector | planned (M8) | Material picker per slot. |
 | English glosses for French names (`fr-en.txt`) | RE+ | `Core/Assets` AssetGlossary | partial: asset names only, not classes | Search finds either language. |
@@ -359,12 +359,12 @@ from scripts. So "undoable" and "scriptable" are not repeated in each row.
 
 | Feature | From | Where | Status | Better than before |
 |---|---|---|---|---|
-| Build geometry (CSG, BSP, zones) | stock | `Core/Compile`, `ose build`, App: Build (F7) | built | Our own ordered CSG and solid-leaf BSP. Same result every time. |
+| Build geometry (CSG, BSP, zones) | stock | `Core/Compile`, `ose build`, App: Build (F7) | built | Custom ordered CSG and solid-leaf BSP. Same result every time. |
 | Build All | stock | `ose build` | built | Writes a complete SVMap 1.2 folder and checks it with OpenSCCT's strict loader. |
 | Build Options: BSP optimisation, minimise cuts vs balance, portal bias, ignore portals, portals cut all, report errors | stock | `Core/Compile` options | partial: `--fast` skips lighting; no BSP options | Fewer knobs needed; kept for original export as T3D build settings. |
 | Only rebuild visible actors | stock | `Core/Compile` WorldPreview | built | The viewport CSG preview re-solves only the touched brushes, without a full build. |
 | Incremental build | design | `Core/Compile` | planned (M2) | Rebuilds only what changed. The output matches a clean build byte for byte. |
-| Zones from portal sheets, one ZoneInfo per zone | stock | `Core/Compile` ZoneBuilder | built: every space the portals seal off is a zone, with or without a ZoneInfo (one without uses the LevelInfo), numbered in leaf order from 1 as the stock editor numbers them (`FEditorVisibility::FormZonesFromLeaves`), and hair-thin gaps the float CSG leaves next to a portal sheet are not zones. Past 63 spaces the stock editor wraps the numbers (space % 63 + 1), so two ZoneInfos can share a zone; our leaf order is not its, so original export instead numbers the spaces with a zone actor first and wraps only the others (`zones.wrapped`; a zone actor still left without a zone of its own gets `zones.shared`), and OpenSCCT builds number up to 254 spaces without wrapping. With only the baked render kept, the spaces take the source map's zone numbers, which the kept lighting names. On the 62-file sample's 36 editor copies rebuilt from their brushes (OpenSCCT target), 11 have the original's zone count exactly (7 real maps, one RE+ rebuild and three 2-zone maps) and 23 are within 2; the 4 the original capped at 64 have 72 to 104 here. 18 of the originals' 945 zone actors get no zone of their own, all two ZoneInfos in one unsealed space (`zones.leak`), against 20 before. | Zones go into `sim/collision.bin` and `audio/audio.json`. Counts differ where space leaks round a portal (OffsE 26 against 30, ScheU 49 against 55). |
+| Zones from portal sheets, one ZoneInfo per zone | stock | `Core/Compile` ZoneBuilder | built: every space the portals seal off is a zone, with or without a ZoneInfo (one without uses the LevelInfo), numbered in leaf order from 1 as the stock editor numbers them (`FEditorVisibility::FormZonesFromLeaves`), and hair-thin gaps the float CSG leaves next to a portal sheet are not zones. Past 63 spaces the stock editor wraps the numbers (space % 63 + 1), so two ZoneInfos can share a zone; the Editor's leaf order is not its, so original export instead numbers the spaces with a zone actor first and wraps only the others (`zones.wrapped`; a zone actor still left without a zone of its own gets `zones.shared`), and OpenSCCT builds number up to 254 spaces without wrapping. With only the baked render kept, the spaces take the source map's zone numbers, which the kept lighting names. On the 62-file sample's 36 editor copies rebuilt from their brushes (OpenSCCT target), 11 have the original's zone count exactly (7 real maps, one RE+ rebuild and three 2-zone maps) and 23 are within 2; the 4 the original capped at 64 have 72 to 104 here. 18 of the originals' 945 zone actors get no zone of their own, all two ZoneInfos in one unsealed space (`zones.leak`), against 20 before. | Zones go into `sim/collision.bin` and `audio/audio.json`. Counts differ where space leaks round a portal (OffsE 26 against 30, ScheU 49 against 55). |
 | Build stats (brushes, zones, polys, nodes, depth, lights) | stock | `ose build` JSON `stats`, App: Log | built | Machine-readable. |
 | Named build configurations | stock | `Core/Compile` options | planned (M2) | Saved per user. |
 | Rebuild AI paths / Define paths | stock | dropped, replaced | dropped | No shipped map has paths. The bot NavGraph shows as a read-only overlay instead (App: Gameplay > Analysis). |
@@ -524,17 +524,17 @@ from scripts. So "undoable" and "scriptable" are not repeated in each row.
 |---|---|
 | Property window recorded no undo | Every edit is a command. |
 | Hidden state lost on geometry build and save | Hidden is project data (`editor.hidden`). |
-| Autosave broken, Advanced Options not saved | Our own settings and autosave. |
+| Autosave broken, Advanced Options not saved | The Editor's own settings and autosave. |
 | 2 GB address limit, package load failures | 64-bit .NET. |
 | Selection freezes, crashes on medium maps | No injected panels; the model is plain C#. |
-| Deintersect crash, Paste Here off grid, Ctrl+D runs Deintersect | Our own commands and shortcuts. |
-| ActorX `.psa` import crash, WAV over 200 KB crash, DDS import gate | Our own importers. |
+| Deintersect crash, Paste Here off grid, Ctrl+D runs Deintersect | The Editor's own commands and shortcuts. |
+| ActorX `.psa` import crash, WAV over 200 KB crash, DDS import gate | The Editor's own importers. |
 | Generated stairs fall apart into loose brushes | Native stairs persist as one authored object in world/stairs.json; intact legacy builder assemblies have an explicit conversion action. |
-| Saved map damaged (writer overran 64 bytes), 64 MB block cap | We write JSON; the importer reads every block. |
+| Saved map damaged (writer overran 64 bytes), 64 MB block cap | Maps are saved as JSON; the importer reads every block. |
 | Modal windows losing focus, off-screen windows | No modal property windows. |
 | `Class'Name'` import stops at spaces and accents | IDs and names are plain JSON strings; ASCII is only enforced on original export. |
 | Echelon spot-shadow lights invisible on modern GPUs | The faithful lit viewport (M6) will use the game's own renderer. |
-| BSP 16-bit index overflow, leaf light list overflow, collision node truncation | Our own compiler; the old limits are checked only for original export. |
+| BSP 16-bit index overflow, leaf light list overflow, collision node truncation | The Editor's own compiler; the old limits are checked only for original export. |
 | Projector detach crash, GE wireframe click crash, browser close crash | No injected engine code. |
 | Soft bodies invisible, animated textures tied to frame rate | OpenSCCT's runtime. |
 | Play Map takes over the editor window, wrong resolution | Play starts OpenSCCT as its own process. |

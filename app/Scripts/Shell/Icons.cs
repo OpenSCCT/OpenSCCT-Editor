@@ -115,6 +115,7 @@ public static class Icons
         ["traversal"] = """<path d="M1.5 14.5h6v-6h7"/><path d="M4.5 11.5v-9M2.5 4.5l2-2 2 2"/>""",
         ["type-zone"] = """<path d="M3.5 14.5v-9a4.5 4.5 0 0 1 9 0v9M1.5 14.5h13"/><path d="M6 14.5v-8a2 2 0 0 1 4 0v8" stroke-dasharray="1.6 1.4"/>""",
         ["type-pawn"] = """<circle cx="8" cy="4" r="2.25"/><path d="M3.5 14.5v-3a4.5 4.5 0 0 1 9 0v3"/>""",
+        ["type-crawl"] = """<path d="M2 6V2.5h12V6M2 13.5h12"/><path d="M4 10.5h7M9 8.5l2 2-2 2"/>""",
         ["type-conveyor"] = """<circle cx="4" cy="10.5" r="2.5"/><circle cx="12" cy="10.5" r="2.5"/><path d="M4 8h8M4 13h8"/><path d="M5.5 3.5h5M9 2l1.5 1.5-1.5 1.5"/>""",
         ["type-note"] = """<path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 11h3.5"/>""",
         ["type-projector"] = """<path d="M5.5 5.5l9-3v11l-9-3z"/><rect x="1.5" y="5" width="4" height="6" rx="1"/>""",

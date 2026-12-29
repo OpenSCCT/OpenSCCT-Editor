@@ -68,6 +68,7 @@ public static class ActorIcons
         ActorKind.ZoneTip => "type-tip",
         ActorKind.HelpPath => "type-path",
         ActorKind.Conveyor => "type-conveyor",
+        ActorKind.CrawlSpace => "type-crawl",
         ActorKind.Glass => "type-glass",
         ActorKind.GameplayObject => "type-gameplay",
         ActorKind.StaticMesh => "type-mesh",

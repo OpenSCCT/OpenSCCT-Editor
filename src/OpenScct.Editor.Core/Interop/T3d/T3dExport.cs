@@ -116,7 +116,7 @@ public static partial class T3dExport
         ConveyorHandoff handoff = ConveyorHandoff.Of(p);
         HashSet<string> withBelts = picked is null ? [] : handoff.BeltsOf(p.Actors.Where(a => Picked(ObjectRef.Actor(a.Id))));
         List<Actor> written = p.Actors.Where(a => (Picked(ObjectRef.Actor(a.Id)) || withBelts.Contains(a.Id)) && handoff.Writes(a)
-            && leaveOut?.Invoke(a) != true).ToList();
+            && !CrawlSpaceDesign.Is(a) && leaveOut?.Invoke(a) != true).ToList();
         var writtenIds = new HashSet<string>(written.Select(a => a.Id), StringComparer.OrdinalIgnoreCase);
         Dictionary<string, LoweredConveyor> lowered = LowerConveyors(p, written, names);
         foreach (Actor a in written)

@@ -60,7 +60,7 @@ lives here and whether it is built; [docs/ROADMAP.md](ROADMAP.md) has what comes
   the actual editable slab thickness. Connect Stairs seeds the first floor connection; choose another above or below.
 - **Gameplay.** Ledge detection, flush and corner joins, GE IDs; event wiring and the event graph; missions; the
   mover, SMagicEvent, camera network, property set, zone action and zone tip workbenches; player-count rules, map
-  outfits and native conveyors; the map's name, dossier, places, pictures and translations.
+  outfits, native conveyors and crawlspaces for spies; the map's name, dossier, places, pictures and translations.
   **Link missions & objectives** in Building or Inspector opens the Missions panel in either workspace. Choose a
   mission while an objective or its device is selected to link that objective; choose an objective while devices
   are selected to link them. Without a compatible selection, the choosers just change the viewed target. Existing

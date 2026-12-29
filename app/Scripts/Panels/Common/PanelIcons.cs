@@ -124,6 +124,7 @@ internal static partial class PanelIcons
         ("Camera", "type-camera"),
         ("Door", "type-door"),
         ("Conveyor", "type-conveyor"),
+        ("CrawlSpace", "type-crawl"),
         ("Projector", "type-projector"),
         ("Trigger", "type-trigger"),
         ("Volume", "type-volume"),

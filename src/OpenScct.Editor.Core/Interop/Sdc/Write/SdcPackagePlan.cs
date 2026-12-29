@@ -1371,6 +1371,16 @@ internal sealed partial class SdcPackagePlan
         ConveyorHandoff handoff = ConveyorHandoff.Of(_p);
         List<Actor> written = _p.Actors.Where(a => handoff.Writes(a) && !ConveyorDesign.Is(a)).ToList();
         HandedOff.UnionWith(_p.Actors.Where(a => !handoff.Writes(a)).Select(a => a.Id));
+        List<Actor> crawls = written.Where(CrawlSpaceDesign.Is).ToList();
+        if (crawls.Count > 0)
+        {
+            written.RemoveAll(CrawlSpaceDesign.Is);
+            HandedOff.UnionWith(crawls.Select(a => a.Id));
+            _findings.Add(Finding.Warning("sdc.crawlSpacesLeftOut",
+                $"{crawls.Count} crawlspaces are left out: spies cannot crawl in the original game, so nobody gets through those openings there",
+                crawls.Take(50).Select(a => ObjectRef.Actor(a.Id)).ToArray()));
+        }
+
         List<Actor> conveyors = _p.Actors.Where(a => ConveyorDesign.Is(a) && handoff.Writes(a)).ToList();
         HandedOff.UnionWith(conveyors.Select(a => a.Id));
         if (conveyors.Count == 0)

@@ -29,6 +29,7 @@ public sealed class MapChecker : IMapChecker
         new PlacementRules(),
         new DesignRules(),
         new ConveyorRules(),
+        new CrawlSpaceRules(),
         new WindowRules(),
         new DoorRules(),
         new FlowRules(),

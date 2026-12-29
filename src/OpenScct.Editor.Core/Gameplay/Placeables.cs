@@ -104,6 +104,9 @@ public static class Placeables
             "The original PS2 vial console: spies hack it in Neutralization. Includes its objective and activating mission.", 0, PresetId: Ps2ObjectivePresets.Hack),
         new("SBase.SFlag", "PS2 vial", PlaceableGroup.Objectives, PlaceableMount.Floor,
             "The original PS2 tube and animated console. Spies carry the tube to a delivery zone in Extraction. Includes its objective and mission.", 0, PresetId: Ps2ObjectivePresets.Vial),
+        new(CrawlSpaceDesign.ClassName, "Crawlspace", PlaceableGroup.Interactive, PlaceableMount.Floor,
+            "Marks a low opening (80 to 100 high) that crouched spies crawl through, OpenSCCT only. Put it on the opening's floor, turn it "
+            + "along the way through and set its Length, Width and Height. The original PC game has no crawl: its exports leave this out.", 0, Gap: 0),
     ];
     /// <summary>The converted stock maps the counts are over.</summary>
     public const int StockMapCount = 85;

@@ -51,6 +51,9 @@ public static class KeyProperties
         // Starts.
         ["PlayerStart"] = ["TeamNumber", "bMercDeathMatchStart", "bEnabled", "Priority", .. s_events],
 
+        // The length runs along the actor's yaw, from its middle.
+        ["CrawlSpace"] = ["Length", "Width", "Height"],
+
         // Movers.
         ["Mover"] =
         [

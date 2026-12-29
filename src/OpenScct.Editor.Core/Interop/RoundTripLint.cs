@@ -188,7 +188,7 @@ public static class RoundTripLint
 
     /// <summary>True for an actor whose class the stock editor's new map lacks until the map's classes are made.</summary>
     public static bool IsMapClassActor(MapProject p, Actor a, UeSchema? schema, IReadOnlyDictionary<string, MapClass> own) =>
-        !ConveyorDesign.Is(a) && IsOwnClass(p, a, own) && (schema?.ResolveClass(a.Class) is null || MapClasses.IsMapClass(p, a, own));
+        !ConveyorDesign.Is(a) && !CrawlSpaceDesign.Is(a) && IsOwnClass(p, a, own) && (schema?.ResolveClass(a.Class) is null || MapClasses.IsMapClass(p, a, own));
 
     /// <summary>How the original editor gets a map class back. RE+'s tools make only their current classes
     /// (SCharacterOutfits, SMatchSizeRules), not the older names an older RE+ left in a map.</summary>
@@ -387,11 +387,19 @@ public static class RoundTripLint
             // well (whichever map package holds them, T3D names them by class name): CheckConveyors covers both. Classes
             // the map defines itself are CheckMapClasses'.
             Dictionary<string, MapClass> own = MapClasses.Of(p);
-            foreach (Actor a in p.Actors.Where(a => !ConveyorDesign.Is(a) && !IsLiftedBelt(a) && schema.ResolveClass(a.Class) is null
+            foreach (Actor a in p.Actors.Where(a => !ConveyorDesign.Is(a) && !CrawlSpaceDesign.Is(a) && !IsLiftedBelt(a) && schema.ResolveClass(a.Class) is null
                 && !IsOwnClass(p, a, own)))
             {
                 f.Add(Finding.Error("roundtrip.unknownClass", $"{a.Id}: class {a.Class} does not exist in the original game's packages", ObjectRef.Actor(a.Id)));
             }
+        }
+
+        List<Actor> crawls = p.Actors.Where(CrawlSpaceDesign.Is).ToList();
+        if (crawls.Count > 0)
+        {
+            f.Add(Finding.Warning("roundtrip.crawlSpaces",
+                $"{crawls.Count} crawlspaces are left out: spies cannot crawl in the original game, so nobody gets through those openings there",
+                crawls.Take(50).Select(a => ObjectRef.Actor(a.Id)).ToArray()));
         }
 
         CheckConveyors(p, handoff, f);

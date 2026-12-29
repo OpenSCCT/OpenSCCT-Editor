@@ -51,6 +51,7 @@ public enum ActorKind
     ZoneTip,
     HelpPath,
     Conveyor,
+    CrawlSpace,
     Glass,
     GameplayObject,
     StaticMesh,
@@ -155,6 +156,7 @@ public static class ActorKinds
         ["SBase.SZoneTips"] = ActorKind.ZoneTip,
         ["SBase.SHelpPath"] = ActorKind.HelpPath,
         ["Svm.Conveyor"] = ActorKind.Conveyor,
+        ["Svm.CrawlSpace"] = ActorKind.CrawlSpace,
 
         // Props.
         ["SBase.SVitre"] = ActorKind.Glass,
@@ -201,6 +203,7 @@ public static class ActorKinds
         (["Elevator"], ActorKind.Lift),
         (["Door"], ActorKind.Door),
         (["Conveyor"], ActorKind.Conveyor),
+        (["Crawl", "Space"], ActorKind.CrawlSpace),
         (["Message"], ActorKind.Message),
         (["Zone", "Tip"], ActorKind.ZoneTip),
         (["Tip"], ActorKind.ZoneTip),

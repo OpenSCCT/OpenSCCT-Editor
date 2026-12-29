@@ -345,6 +345,21 @@ path's end, or its start while the belt runs backwards), an actor reference (`{"
 `conveyor.next` warns when that conveyor is not one the end meets, and notes an end that meets another conveyor with
 no `Next` set.
 
+**Crawlspaces** are actors of class `Svm.CrawlSpace` (OpenSCCT `docs/CRAWLSPACES.md`): low spaces a crouched spy
+crawls through. `loc` is the middle of the space's floor, the space runs along the actor's yaw, and `Length` (256),
+`Width` (128) and `Height` (80) are its size. Two pieces that touch are one way, so a corner takes two actors.
+
+```json
+{"class": "Svm.CrawlSpace", "id": "Crawl", "loc": [0.0, 0.0, 0.0], "rot": [0, 16384, 0], "props": {"Length": 160.0}}
+```
+
+To make one, cut an opening 80 to 100 units high through a wall, drag **Crawlspace** from the Placeables palette onto
+the opening's floor, turn it along the way through and set its size in the Inspector. The view shows the box, with an
+arrow out of each end. The ends go level with the wall's two faces. Map Check's `crawl.*` codes cover size, solid
+things in the way, a missing floor, ends nobody can get in by and spaces that need no crawl. The original PC game has
+no crawl: both exports for it leave the actors out with a warning (`sdc.crawlSpacesLeftOut`, `roundtrip.crawlSpaces`),
+and nobody gets through those openings there.
+
 ## `world/brushes.json`
 
 The CSG brushes of the level geometry (UE2 `Engine.Brush` actors). **The list order is the CSG order.** A UE2 world

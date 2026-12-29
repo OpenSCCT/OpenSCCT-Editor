@@ -128,7 +128,7 @@ public sealed class OverlayPart : IShellPart
             new GeOverlay(), new TeamStartOverlay(), new SecurityOverlay(), new LinkOverlay(), new LightRadiusOverlay(),
             new MoverOverlay(), new VolumeOverlay(), new ZoneOverlay(), new CameraNetworkOverlay(), new TipsOverlay(), new MagicEventOverlay(),
             new StealthOverlay(), new LightRoleOverlay(), new MercSightOverlay(), new ReachOverlay(), new NavGraphOverlay(), new RouteOverlay(),
-            new FindingShapesOverlay(), new ConveyorOverlay(),
+            new FindingShapesOverlay(), new ConveyorOverlay(), new CrawlSpaceOverlay(),
         ];
         foreach (IViewOverlay o in builtIn)
         {

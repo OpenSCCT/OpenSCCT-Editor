@@ -5,6 +5,7 @@ using OpenScct.Content.Loading;
 using OpenScct.Core;
 using OpenScct.Core.Engine;
 using OpenScct.Core.Uc;
+using OpenScct.Editor.Core.Gameplay;
 using OpenScct.Editor.Core.Services;
 using OpenScct.Game.SBase;
 using OpenScct.Game.Svm;
@@ -30,6 +31,13 @@ internal static class GeneratedClasses
 
             data.Add(new ClassInfo(c.Path, c.Super?.Path, c.IsPlaceable, c.IsAbstract, c.Properties.Select(p => Prop(c, p, data)).ToList(),
                 DefaultsOf(c)));
+            added++;
+        }
+
+        // An OpenSCCT from before crawlspaces.
+        if (!data.ByPath.ContainsKey(CrawlSpaceDesign.ClassName))
+        {
+            data.Add(CrawlSpaceDesign.Class());
             added++;
         }
 

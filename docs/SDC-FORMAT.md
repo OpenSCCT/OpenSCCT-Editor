@@ -758,6 +758,8 @@ beyond the fields above:
   array is how many belts one chain runs items over (16 in AeroD's version-1 class): a longer lowered chain is
   reported. A package with no `ConveyorBelt` class of its own (a map made in the editor, or one without RE+ belts)
   cannot hold them: its conveyors are left out, with a warning.
+- **Crawlspaces.** The original game has no crawl. `Svm.CrawlSpace` actors are left out, with a warning
+  (`sdc.crawlSpacesLeftOut`). The low openings themselves are written.
 - **A map made in the editor** has no baked world to copy. The writer builds one with the editor's compiler: CSG, the
   solid-leaf BSP, zones and portals, then the lightmaps in faithful mode (one chart per brush face) packed into 512 x
   512 BGRA atlases, each face lit by the lights its leaves list (as the editor's own build bakes it). It writes it the
